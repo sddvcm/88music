@@ -736,41 +736,16 @@
     // ===== GD 音乐台 API 配置 =====
     const GD_API = 'https://music-api.gdstudio.xyz/api.php';
     const DEFAULT_PROXY = 'https://seep.eu.org/';
-    const BACKUP_PROXIES = [
-        'https://cors.eu.org/',
-        'https://thingproxy.freeboard.io/fetch/',
-    ];
-    let PROXY = localStorage.getItem('music_cors_proxy') || DEFAULT_PROXY;
+    const PROXY = localStorage.getItem('music_cors_proxy') || DEFAULT_PROXY;
     const QUALITY = localStorage.getItem('music_quality') || 'lossless';
 
-    // 检测是否部署在 Netlify 上
-    const IS_NETLIFY = location.hostname.includes('netlify.app');
+    function buildProxyUrl(targetUrl) {
+        const clean = PROXY.endsWith('/') ? PROXY : PROXY + '/';
+        return clean + targetUrl;
+    }
 
-    async function proxyFetch(targetUrl) {
-        // Netlify 部署：优先用 Functions 代理
-        if (IS_NETLIFY) {
-            try {
-                const resp = await fetch(`/api?url=${encodeURIComponent(targetUrl)}`);
-                if (resp.ok) return resp;
-            } catch(e) {}
-            try {
-                const resp = await fetch(`/.netlify/functions/api?url=${encodeURIComponent(targetUrl)}`);
-                if (resp.ok) return resp;
-            } catch(e) {}
-        }
-        // 本地：用 CORS 代理
-        const proxies = [PROXY, ...BACKUP_PROXIES.filter(p => p !== PROXY)];
-        for (const bp of proxies) {
-            try {
-                const clean = bp.endsWith('/') || bp.endsWith('=') ? bp : bp + '/';
-                const controller = new AbortController();
-                const timeout = setTimeout(() => controller.abort(), 10000);
-                const resp = await fetch(clean + targetUrl, { signal: controller.signal });
-                clearTimeout(timeout);
-                if (resp.ok) return resp;
-            } catch(e) { continue; }
-        }
-        throw new Error('所有代理均不可用，请检查网络');
+    function proxyFetch(targetUrl) {
+        return fetch(buildProxyUrl(targetUrl));
     }
     // 码率映射: lossless→[999,740]  320k→[320]  128k→[128]
     function getBrList() {
