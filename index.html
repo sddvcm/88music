@@ -747,10 +747,16 @@
     const IS_NETLIFY = location.hostname.includes('netlify.app');
 
     async function proxyFetch(targetUrl) {
-        // Netlify 部署：用 Functions 代理（无 CORS 问题）
+        // Netlify 部署：优先用 Functions 代理
         if (IS_NETLIFY) {
-            const resp = await fetch(`/api?url=${encodeURIComponent(targetUrl)}`);
-            if (resp.ok) return resp;
+            try {
+                const resp = await fetch(`/api?url=${encodeURIComponent(targetUrl)}`);
+                if (resp.ok) return resp;
+            } catch(e) {}
+            try {
+                const resp = await fetch(`/.netlify/functions/api?url=${encodeURIComponent(targetUrl)}`);
+                if (resp.ok) return resp;
+            } catch(e) {}
         }
         // 本地：用 CORS 代理
         const proxies = [PROXY, ...BACKUP_PROXIES.filter(p => p !== PROXY)];
