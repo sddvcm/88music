@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>88音乐播放器器 - FLAC无损音乐下载</title>
+    <title>88音乐播放器 - 在线音乐搜索与播放</title>
     <style>
         :root {
             --font-main: 'Noto Sans SC', 'Segoe UI', Arial, sans-serif;
@@ -149,22 +149,11 @@
         }
         .search-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(26, 188, 156, 0.4); }
         .search-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; box-shadow: none; }
-        .search-mode-toggle {
-            display: flex; gap: 0; border-radius: 12px; overflow: hidden;
-            border: 1px solid var(--border-color); flex-shrink: 0; height: 46px;
-        }
-        .search-mode-btn {
-            padding: 0 16px; border: none; background: var(--component-bg);
-            color: var(--text-color); font-size: 13px; font-weight: 500;
-            cursor: pointer; transition: all 0.2s ease; white-space: nowrap;
-            display: flex; align-items: center; gap: 5px;
-        }
-        .search-mode-btn + .search-mode-btn { border-left: 1px solid var(--border-color); }
-        .search-mode-btn.active {
-            background: linear-gradient(135deg, var(--primary-color), var(--primary-color-dark));
-            color: white;
-        }
-        .search-mode-btn:hover:not(.active) { background: var(--item-hover-bg); }
+
+
+
+
+
         .batch-bar {
             display: flex; align-items: center; justify-content: space-between;
             padding: 14px 18px; background: var(--component-bg); backdrop-filter: blur(8px);
@@ -478,63 +467,26 @@
         .pagination button:hover:not(:disabled) { border-color: var(--primary-color); color: var(--primary-color); }
         .pagination button:disabled { opacity: 0.4; cursor: not-allowed; }
         .pagination .page-info { font-size: 13px; color: var(--text-secondary-color); padding: 0 8px; }
-        .album-grid {
-            display: grid; grid-template-columns: repeat(5, 1fr);
-            gap: 10px; padding: 16px;
-        }
-        .album-card {
-            border-radius: 10px; border: 1px solid var(--border-color);
-            background: var(--component-bg); backdrop-filter: blur(8px);
-            overflow: hidden; cursor: pointer; transition: all 0.25s ease;
-        }
-        .album-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.15); border-color: var(--primary-color); }
-        .album-card-cover {
-            width: 100%; aspect-ratio: 1; background: var(--component-bg);
-            display: flex; align-items: center; justify-content: center;
-            font-size: 32px; color: var(--text-secondary-color); position: relative;
-            overflow: hidden;
-        }
-        .album-card-cover img { width: 100%; height: 100%; object-fit: cover; }
-        .album-card-song-count {
-            position: absolute; bottom: 4px; right: 4px;
-            background: rgba(0,0,0,0.6); color: white; padding: 2px 6px;
-            border-radius: 6px; font-size: 10px; font-weight: 600;
-        }
-        .album-card-info { padding: 8px 8px; }
-        .album-card-name {
-            font-size: 12px; font-weight: 600; overflow: hidden;
-            text-overflow: ellipsis; white-space: nowrap;
-        }
-        .album-card-artist {
-            font-size: 11px; color: var(--text-secondary-color); margin-top: 2px;
-            overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-        }
-        .album-detail {
-            border-radius: 16px; border: 1px solid var(--border-color);
-            background: var(--component-bg); overflow: hidden;
-        }
-        .album-detail-header {
-            display: flex; align-items: center; gap: 20px; padding: 20px;
-            border-bottom: 1px solid var(--border-color);
-        }
-        .album-detail-cover {
-            width: 120px; height: 120px; border-radius: 12px; flex-shrink: 0;
-            background: var(--component-bg); display: flex; align-items: center;
-            justify-content: center; font-size: 48px; color: var(--text-secondary-color);
-            overflow: hidden;
-        }
-        .album-detail-cover img { width: 100%; height: 100%; object-fit: cover; }
-        .album-detail-info { flex: 1; min-width: 0; }
-        .album-detail-name { font-size: 18px; font-weight: 700; }
-        .album-detail-artist { font-size: 14px; color: var(--text-secondary-color); margin-top: 4px; }
-        .album-detail-meta { font-size: 13px; color: var(--text-secondary-color); margin-top: 8px; }
-        .album-detail-actions { display: flex; gap: 8px; margin-top: 12px; }
-        .album-back-btn {
-            padding: 8px 16px; border-radius: 10px; border: 1px solid var(--border-color);
-            background: var(--component-bg); color: var(--text-color); font-size: 13px;
-            cursor: pointer; display: flex; align-items: center; gap: 6px; transition: all 0.2s;
-        }
-        .album-back-btn:hover { border-color: var(--primary-color); color: var(--primary-color); }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         @media (max-width: 768px) {
             body { padding: 10px; }
             .container { padding: 18px; border-radius: 18px; }
@@ -549,9 +501,57 @@
             .result-item { padding: 10px 14px; }
             .item-album { display: none; }
             .download-item { padding: 8px 14px; }
-            .album-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
-            .album-card-name { font-size: 11px; }
-            .album-card-artist { font-size: 10px; }
+        }
+
+        /* ===== 响应式：平板 ===== */
+        @media (min-width: 769px) and (max-width: 1024px) {
+            body { padding: 20px 16px 80px 16px; }
+            .container { padding: 24px; gap: 20px; }
+            .bar-progress { width: 300px; min-width: 150px; }
+            .bar-info { max-width: 140px; }
+        }
+        /* ===== 响应式：手机 ===== */
+        @media (max-width: 768px) {
+            body { padding: 10px 8px 70px 8px; }
+            .container { padding: 16px; border-radius: 16px; gap: 16px; }
+            .header { flex-wrap: wrap; }
+            .header-title h1 { font-size: 17px; }
+            .header-title p { font-size: 11px; }
+            .search-row { flex-wrap: wrap; }
+            .source-select-wrapper { width: 100%; }
+            .source-select-btn { width: 100%; justify-content: center; height: 42px; }
+            .search-input-wrapper { width: 100%; }
+            .search-input-wrapper input { height: 42px; }
+            .search-btn { width: 100%; justify-content: center; height: 42px; }
+            .batch-bar { flex-direction: column; align-items: stretch; }
+            .batch-left { flex-wrap: wrap; }
+            .batch-right { justify-content: flex-end; flex-wrap: wrap; }
+            .result-item { padding: 10px 12px; gap: 10px; }
+            .item-album { display: none; }
+            .item-index { width: 20px; font-size: 11px; }
+            .item-name { font-size: 13px; }
+            .item-meta { font-size: 11px; }
+            .download-item { padding: 8px 12px; }
+            .results-area { max-height: 350px; }
+            .player-bar { height: 52px; padding: 0 8px; gap: 6px; }
+            .bar-cover { width: 36px; height: 36px; border-radius: 8px; }
+            .bar-info { max-width: 80px; }
+            .bar-song-name { font-size: 12px; }
+            .bar-song-artist { font-size: 10px; }
+            .bar-play-btn { width: 30px; height: 30px; border-radius: 8px; font-size: 14px; }
+            .bar-progress { width: 140px; min-width: 80px; }
+            .bar-time { font-size: 10px; min-width: 28px; }
+            .bar-lyric-line { min-width: 40px; font-size: 10px; }
+            .bar-volume { display: none; }
+            .bar-br-tag { font-size: 9px; padding: 1px 4px; }
+            .playlist-panel { width: 100%; max-height: 40vh; bottom: 52px; right: 0; border-radius: 14px 14px 0 0; }
+            .fullscreen-inner { flex-direction: column; }
+            .fullscreen-left { width: 100%; padding: 20px 16px 8px; }
+            .fullscreen-right { width: 100%; padding: 16px; }
+            .fullscreen-cover { width: min(180px, 55vw); height: min(180px, 55vw); }
+            .fullscreen-song-name { font-size: 18px; }
+            .fullscreen-controls { width: min(260px, 80vw); }
+            .fullscreen-volume { width: min(90px, 30vw); }
         }
     </style>
 </head>
@@ -562,7 +562,7 @@
             <div class="header-left">
                 <div class="logo">&#127925;</div>
                 <div class="header-title">
-                    <h1>Solara 批量下载器</h1>
+                    <h1>88音乐播放器</h1>
                     <p>FLAC 无损音乐批量检测与下载（含歌词+封面）</p>
                 </div>
             </div>
@@ -582,15 +582,12 @@
                     </div>
                 </div>
                 <div class="search-input-wrapper">
-                    <input type="text" id="searchInput" placeholder="搜索歌曲、歌手、专辑..." autofocus>
+                    <input type="text" id="searchInput" placeholder="搜索歌曲、歌手..." autofocus>
                 </div>
                 <button class="search-btn" id="searchBtn" type="button">
                     <span>&#128269;</span> 搜索
                 </button>
-                <div class="search-mode-toggle" id="searchModeToggle">
-                    <button class="search-mode-btn active" data-mode="song" type="button">&#127925; 歌曲</button>
-                    <button class="search-mode-btn" data-mode="album" type="button">&#128191; 专辑</button>
-                </div>
+                
             </div>
         </div>
         <div class="batch-bar" id="batchBar" style="display:none;">
@@ -619,14 +616,12 @@
                 <button id="nextPage" type="button">下一页</button>
             </div>
         </div>
-        <div class="results-area" id="albumArea" style="display:none;">
-            <div class="album-grid" id="albumGrid"></div>
-        </div>
-        <div id="albumDetailArea" style="display:none;"></div>
+        
+        
         <div class="empty-state" id="emptyState">
             <div class="icon">&#127926;</div>
             <p>搜索歌曲，批量检测并下载 FLAC 无损格式</p>
-            <p style="margin-top:6px;font-size:12px;">下载自动包含歌词(.lrc) + 专辑封面(嵌入FLAC) + 艺术家/专辑标签</p>
+            <p style="margin-top:6px;font-size:12px;">下载自动包含歌词(.lrc) + 封面 + 标签</p>
         </div>
         <div class="download-area" id="downloadArea" style="display:none;">
             <div class="download-header">
@@ -744,12 +739,6 @@
     }
     // ======================
 
-    // ===== 可调整配置 =====
-    const CONFIG = {
-        albumSearchPages: 3,  // 专辑搜索抓取页数（每页30条），增大可获取更多专辑，减小则更快
-    };
-    // ======================
-
     const state = {
         source: 'netease',
         keyword: '',
@@ -760,9 +749,6 @@
         filterMode: 'all',
         downloading: false,
         checking: false,
-        searchMode: 'song',     // 'song' or 'album'
-        albums: [],              // album list from API
-        currentAlbum: null,      // currently viewed album detail
     };
 
     const sourceNames = { netease: '网易云', kuwo: '酷我音乐', joox: 'JOOX' };
@@ -805,8 +791,6 @@
         closeSourceMenu();
         // Clear results and scroll to top when switching source
         state.results = [];
-        state.albums = [];
-        state.currentAlbum = null;
         state.selectedIds.clear();
         state.flacStatus = {};
         $('resultsArea').style.display = 'none';
@@ -821,17 +805,6 @@
     document.addEventListener('mousedown', (e) => {
         if (sourceSelectWrapper.contains(e.target)) return;
         closeSourceMenu();
-    });
-
-    // ===== 搜索模式切换 =====
-    document.querySelectorAll('.search-mode-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-            state.searchMode = btn.dataset.mode;
-            document.querySelectorAll('.search-mode-btn').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            // 如果已有搜索结果，重新搜索
-            if (state.keyword) doSearch(1);
-        });
     });
 
     // ===== 搜索 =====
@@ -861,11 +834,7 @@
         $('downloadArea').style.display = 'none';
 
         try {
-            if (state.searchMode === 'album') {
-                await doAlbumSearch(keyword);
-            } else {
-                await doSongSearch(keyword, page);
-            }
+            await doSongSearch(keyword, page);
         } catch (err) {
             showNotification('搜索失败: ' + err.message, 'error');
         } finally {
@@ -901,57 +870,6 @@
             source: s.source || state.source,
         }));
         renderResults();
-    }
-
-    async function doAlbumSearch(keyword) {
-        // 专辑搜索：分页搜多页，然后在客户端按专辑分组
-        const allSongs = [];
-        for (let p = 1; p <= CONFIG.albumSearchPages; p++) {
-            const params = new URLSearchParams({ types: 'search', source: state.source, name: keyword, count: '30', pages: String(p) });
-            const url = `${GD_API}?${params.toString()}`;
-            const resp = await proxyFetch(url);
-            if (!resp.ok) {
-                const errText = await resp.text().catch(() => '');
-                throw new Error('HTTP ' + resp.status + (errText ? ': ' + errText.substring(0, 100) : ''));
-            }
-            const data = await resp.json();
-            if (data.error || data.detail) { showNotification('搜索失败: ' + (data.error || data.detail), 'error'); return; }
-            const songs = Array.isArray(data) ? data : [];
-            if (songs.length === 0) break;
-            allSongs.push(...songs);
-            if (songs.length < 30) break;
-        }
-        if (allSongs.length === 0) {
-            $('emptyState').style.display = 'block';
-            showNotification('没有找到相关专辑', 'warning'); return;
-        }
-        // 按专辑分组
-        const albumMap = {};
-        allSongs.forEach(s => {
-            const albumName = s.album || s.album_name || '未知专辑';
-            if (!albumMap[albumName]) {
-                albumMap[albumName] = {
-                    name: albumName,
-                    pic_id: String(s.pic_id || s.album_id || ''),
-                    artist: s.artist || s.singer || '',
-                    songs: [],
-                    source: s.source || state.source,
-                };
-            }
-            const normalized = {
-                id: String(s.id || ''),
-                name: s.name || s.title || '',
-                artist: s.artist || s.author || s.singer || '',
-                album: albumName,
-                pic_id: String(s.pic_id || s.album_id || ''),
-                lyric_id: String(s.lyric_id || s.lrc_id || s.id || ''),
-                url_id: String(s.url_id || s.id || ''),
-                source: s.source || state.source,
-            };
-            albumMap[albumName].songs.push(normalized);
-        });
-        state.albums = Object.values(albumMap).sort((a, b) => b.songs.length - a.songs.length);
-        renderAlbums();
     }
 
     // ===== 渲染结果 =====
@@ -1008,148 +926,9 @@
         updateSelectedCount(); updateDownloadBtn(); renderPagination();
     }
 
-    // ===== 渲染专辑列表 =====
-    function renderAlbums() {
-        const area = $('albumArea');
-        const grid = $('albumGrid');
-        const empty = $('emptyState');
 
-        area.style.display = 'block';
-        empty.style.display = 'none';
-
-        grid.innerHTML = state.albums.map((album, idx) => {
-            const coverUrl = album.pic_id
-                ? `${GD_API}?types=pic&source=${encodeURIComponent(album.source)}&id=${encodeURIComponent(album.pic_id)}`
-                : '';
-            return '<div class="album-card" data-album-idx="' + idx + '" style="animation:slideInUp 0.35s ease forwards;animation-delay:' + Math.min(idx * 0.05, 0.8) + 's;opacity:0">' +
-                '<div class="album-card-cover">' +
-                    (coverUrl ? '<img src="' + escHtml(coverUrl) + '" loading="lazy" onerror="this.style.display=\'none\'">' : '&#128191;') +
-                    '<div class="album-card-song-count">' + album.songs.length + ' 首</div>' +
-                '</div>' +
-                '<div class="album-card-info">' +
-                    '<div class="album-card-name" title="' + escHtml(album.name) + '">' + escHtml(album.name) + '</div>' +
-                    '<div class="album-card-artist">' + escHtml(album.artist) + '</div>' +
-                '</div>' +
-            '</div>';
-        }).join('');
-
-        // Bind click events
-        grid.querySelectorAll('.album-card').forEach(card => {
-            card.addEventListener('click', () => {
-                const idx = parseInt(card.dataset.albumIdx);
-                showAlbumDetail(state.albums[idx]);
-            });
-        });
-    }
-
-    // ===== 专辑详情 =====
-    function showAlbumDetail(album) {
-        state.currentAlbum = album;
-        state.results = album.songs;
-        state.selectedIds.clear();
-        state.flacStatus = {};
-
-        $('albumArea').style.display = 'none';
-        $('resultsArea').style.display = 'none';
-        $('emptyState').style.display = 'none';
-
-        const coverUrl = album.pic_id
-            ? `${GD_API}?types=pic&source=${encodeURIComponent(album.source)}&id=${encodeURIComponent(album.pic_id)}`
-            : '';
-
-        const detailArea = $('albumDetailArea');
-        detailArea.style.display = 'block';
-        detailArea.innerHTML =
-            '<div class="album-detail">' +
-                '<div class="album-detail-header">' +
-                    '<div class="album-detail-cover">' +
-                        (coverUrl ? '<img src="' + escHtml(coverUrl) + '" onerror="this.style.display=\'none\'">' : '&#128191;') +
-                    '</div>' +
-                    '<div class="album-detail-info">' +
-                        '<div class="album-detail-name">' + escHtml(album.name) + '</div>' +
-                        '<div class="album-detail-artist">' + escHtml(album.artist) + '</div>' +
-                        '<div class="album-detail-meta">' + album.songs.length + ' 首歌曲</div>' +
-                        '<div class="album-detail-actions">' +
-                            '<button class="album-back-btn" id="albumBackBtn" type="button">&#8592; 返回专辑列表</button>' +
-                            '<button class="btn btn-primary" id="albumDownloadBtn" type="button">&#11015; 下载整张专辑</button>' +
-                            '<button class="btn" id="albumDownloadSelectedBtn" type="button" disabled>&#11015; 下载选中 (<span id="albumSelectedCount">0</span>)</button>' +
-                        '</div>' +
-                    '</div>' +
-                '</div>' +
-                '<div class="results-area" style="display:block;border:none;border-radius:0;max-height:500px;">' +
-                    '<div id="albumSongList"></div>' +
-                '</div>' +
-            '</div>';
-
-        // Render songs in album
-        const songList = $('albumSongList');
-        songList.innerHTML = album.songs.map((song, idx) => {
-            const isSelected = state.selectedIds.has(String(song.id));
-            return '<div class="result-item animate-in' + (isSelected ? ' selected' : '') + '" data-id="' + song.id + '" style="animation-delay:' + Math.min(idx * 0.03, 0.6) + 's">' +
-                '<div class="item-checkbox"><div class="custom-checkbox' + (isSelected ? ' checked' : '') + '" data-check-id="' + song.id + '"></div></div>' +
-                '<div class="item-index">' + (idx + 1) + '</div>' +
-                '<div class="item-info">' +
-                    '<div class="item-name">' + escHtml(song.name) + '</div>' +
-                    '<div class="item-meta">' +
-                        '<span class="item-artist">' + escHtml(song.artist) + '</span>' +
-                    '</div>' +
-                '</div>' +
-                '<button class="play-btn" data-play-id="' + song.id + '" title="播放预览">\u25B6</button>' +
-                '<span class="flac-badge unknown" id="flac-badge-' + song.id + '">未检测</span>' +
-            '</div>';
-        }).join('');
-
-        // Bind song click events
-        songList.querySelectorAll('.result-item').forEach(item => {
-            item.addEventListener('click', (e) => {
-                if (e.target.closest('.custom-checkbox') || e.target.closest('.play-btn')) return;
-                toggleSelect(String(item.dataset.id));
-            });
-        });
-        songList.querySelectorAll('.custom-checkbox').forEach(cb => {
-            cb.addEventListener('click', (e) => { e.stopPropagation(); toggleSelect(String(cb.dataset.checkId)); });
-        });
-        songList.querySelectorAll('.play-btn').forEach(btn => {
-            btn.addEventListener('click', (e) => {
-                e.stopPropagation();
-                const song = album.songs.find(s => String(s.id) === String(btn.dataset.playId));
-                if (song) openPlayer(song);
-            });
-        });
-
-        // Back button
-        $('albumBackBtn').addEventListener('click', () => {
-            detailArea.style.display = 'none';
-            state.currentAlbum = null;
-            state.results = [];
-            state.selectedIds.clear();
-            renderAlbums();
-        });
-
-        // Download album button
-        $('albumDownloadBtn').addEventListener('click', () => {
-            startAlbumDownload(album);
-        });
-
-        // Download selected songs in album
-        $('albumDownloadSelectedBtn').addEventListener('click', () => {
-            const selectedSongs = album.songs.filter(s => state.selectedIds.has(String(s.id)));
-            if (selectedSongs.length === 0) return;
-            startAlbumDownload({ ...album, songs: selectedSongs });
-        });
-
-        updateSelectedCount();
-    }
 
     // Update album selected count button
-    function updateAlbumSelectedBtn() {
-        const btn = $('albumDownloadSelectedBtn');
-        const countEl = $('albumSelectedCount');
-        if (!btn || !countEl) return;
-        const count = state.selectedIds.size;
-        countEl.textContent = count;
-        btn.disabled = count === 0;
-    }
 
     function updateFlacBadge(id, status) {
         const badge = document.getElementById('flac-badge-' + id);
@@ -1173,7 +952,7 @@
         const cb = document.querySelector('.custom-checkbox[data-check-id="' + id + '"]');
         if (item) item.classList.toggle('selected', state.selectedIds.has(id));
         if (cb) cb.classList.toggle('checked', state.selectedIds.has(id));
-        updateSelectedCount(); updateDownloadBtn(); updateSelectAll(); updateAlbumSelectedBtn();
+        updateSelectedCount(); updateDownloadBtn(); updateSelectAll(); 
     }
 
     function updateSelectedCount() { $('selectedCount').textContent = state.selectedIds.size; }
@@ -1197,7 +976,7 @@
             const id = String(cb.dataset.checkId);
             cb.classList.toggle('checked', state.selectedIds.has(id));
         });
-        updateSelectedCount(); updateDownloadBtn(); updateSelectAll(); updateAlbumSelectedBtn();
+        updateSelectedCount(); updateDownloadBtn(); updateSelectAll(); 
     });
 
     $('filterAll').addEventListener('click', () => {
@@ -1275,9 +1054,7 @@
     $('downloadBtn').addEventListener('click', startBatchDownload);
 
     $('playAllBtn').addEventListener('click', () => {
-        const songs = state.searchMode === 'album' && state.currentAlbum
-            ? state.currentAlbum.songs
-            : state.results;
+        const songs = state.results;
         if (songs && songs.length > 0) {
             playAll(songs);
         } else {
@@ -1375,93 +1152,6 @@
         showNotification('下载完成: 成功' + successCount + '首, 跳过' + skipCount + '首, 失败' + errorCount + '首', successCount > 0 ? 'success' : 'warning');
     }
 
-    // ===== 专辑批量下载 =====
-    async function startAlbumDownload(album) {
-        const songs = album.songs;
-        if (!songs || songs.length === 0) { showNotification('专辑内无歌曲', 'warning'); return; }
-
-        state.downloading = true;
-        const dlBtn = $('albumDownloadBtn');
-        if (dlBtn) { dlBtn.disabled = true; dlBtn.textContent = '\u4E0B\u8F7D\u4E2D...'; }
-
-        const area = $('downloadArea');
-        area.style.display = 'block';
-        const downloadList = $('downloadList');
-        downloadList.innerHTML = '';
-
-        let successCount = 0, skipCount = 0, errorCount = 0;
-
-        // 创建下载项
-        songs.forEach(song => {
-            const item = document.createElement('div');
-            item.className = 'download-item';
-            item.id = 'dl-album-' + song.id;
-            item.innerHTML = '<div class="download-item-icon pending">\u23F3</div>' +
-                '<div class="download-item-info">' +
-                '<div class="download-item-name">' + escHtml(song.artist) + ' - ' + escHtml(song.name) + '</div>' +
-                '<div class="download-item-detail">\u7B49\u5F85\u4E0B\u8F7D...</div></div>';
-            downloadList.appendChild(item);
-        });
-
-        for (let i = 0; i < songs.length; i++) {
-            const song = songs[i];
-            const item = $('dl-album-' + song.id);
-            if (!item) continue;
-            const icon = item.querySelector('.download-item-icon');
-            const detail = item.querySelector('.download-item-detail');
-
-            icon.className = 'download-item-icon downloading';
-            icon.textContent = '\u2B07';
-            detail.textContent = '\u6B63\u5728\u4E0B\u8F7D...';
-
-            try {
-                // 获取音频 URL
-                let audioUrl = null;
-                for (const br of getBrList()) {
-                    const params = new URLSearchParams({ types: 'url', source: song.source || state.source, id: song.url_id || song.id, br: String(br) });
-                    const resp = await proxyFetch(`${GD_API}?${params.toString()}`);
-                    const data = await resp.json();
-                    if (data.url) { audioUrl = data.url; break; }
-                }
-                if (!audioUrl && (song.source || state.source) === 'kuwo') {
-                    audioUrl = `https://music.nxinxz.com/kw.php?id=${encodeURIComponent(song.url_id || song.id)}&level=${getKwLevel()}&type=mp3`;
-                }
-                if (!audioUrl) throw new Error('无音频地址');
-
-                detail.textContent = '下载中...';
-                const dlResp = await fetch(audioUrl);
-                const blob = await dlResp.blob();
-                const ext = QUALITY === 'lossless' ? 'flac' : 'mp3';
-                const a = document.createElement('a');
-                a.href = URL.createObjectURL(blob);
-                a.download = (song.artist || '未知') + ' - ' + (song.name || '未知') + '.' + ext;
-                a.click();
-                URL.revokeObjectURL(a.href);
-
-                icon.className = 'download-item-icon success';
-                icon.textContent = '\u2713';
-                detail.textContent = '下载完成';
-                successCount++;
-            } catch (err) {
-                icon.className = 'download-item-icon error';
-                icon.textContent = '\u2717';
-                detail.textContent = '\u8BF7\u6C42\u5931\u8D25: ' + err.message;
-                errorCount++;
-            }
-
-            const progress = ((i + 1) / songs.length * 100).toFixed(0);
-            $('overallProgressBar').style.width = progress + '%';
-            $('overallProgressText').textContent = progress + '%';
-            $('statSuccess').textContent = successCount;
-            $('statSkip').textContent = skipCount;
-            $('statError').textContent = errorCount;
-            item.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        }
-
-        state.downloading = false;
-        if (dlBtn) { dlBtn.disabled = false; dlBtn.textContent = '\u2B07 \u4E0B\u8F7D\u6574\u5F20\u4E13\u8F91'; }
-        showNotification('\u4E13\u8F91\u4E0B\u8F7D\u5B8C\u6210: \u6210\u529F' + successCount + '\u9996, \u8DF3\u8FC7' + skipCount + '\u9996, \u5931\u8D25' + errorCount + '\u9996', successCount > 0 ? 'success' : 'warning');
-    }
 
     // ===== \u5DE5\u5177 =====
     function escHtml(str) {
@@ -1521,7 +1211,7 @@
 
         // Fetch audio URL + lyric + cover
         try {
-            // 并行获取音频、歌词、封面
+            // 并行获��音频、歌词、封面
             const [audioUrl, lyricText, coverUrl] = await Promise.all([
                 (async () => {
                     for (const br of getBrList()) {
