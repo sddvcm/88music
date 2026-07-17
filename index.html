@@ -794,8 +794,6 @@
         state.selectedIds.clear();
         state.flacStatus = {};
         $('resultsArea').style.display = 'none';
-        $('albumArea').style.display = 'none';
-        $('albumDetailArea').style.display = 'none';
         $('batchBar').style.display = 'none';
         $('downloadArea').style.display = 'none';
         $('emptyState').style.display = 'block';
@@ -821,15 +819,12 @@
         state.page = page;
         state.selectedIds.clear();
         state.flacStatus = {};
-        state.currentAlbum = null;
 
         searchBtn.disabled = true;
         searchBtn.innerHTML = '<span style="animation:spin 0.8s linear infinite;display:inline-block">&#8987;</span> 搜索中...';
 
         // Hide all views first
         $('resultsArea').style.display = 'none';
-        $('albumArea').style.display = 'none';
-        $('albumDetailArea').style.display = 'none';
         $('batchBar').style.display = 'none';
         $('downloadArea').style.display = 'none';
 
